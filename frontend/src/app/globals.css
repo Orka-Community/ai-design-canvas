@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 31, 41, 55;
+  --background-start-rgb: 253, 244, 255;
+  --background-end-rgb: 236, 254, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    135deg,
+    rgb(253, 244, 255) 0%,
+    rgb(240, 253, 244) 25%,
+    rgb(254, 252, 232) 50%,
+    rgb(236, 254, 255) 75%,
+    rgb(245, 243, 255) 100%
+  );
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.cursor-flag {
+  position: relative;
+}
+
+.cursor-flag::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid #ec4899;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.input-glow:focus {
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
